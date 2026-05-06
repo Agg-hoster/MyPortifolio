@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ubaruta Agnes — Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bg:#fafaf8;--bg-alt:#f0efe9;--dark:#111111;--text:#333333;--text-light:#777777;--text-muted:#aaaaaa;--accent:#c4704b;--accent-light:#e89b78;--card:#ffffff;--border:#e8e6e0;--radius:12px;--shadow-sm:0 2px 8px rgba(0,0,0,0.04);--shadow-md:0 8px 30px rgba(0,0,0,0.08);--shadow-lg:0 20px 60px rgba(0,0,0,0.12);--font-display:'Playfair Display',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;--transition:0.35s cubic-bezier(0.4,0,0.2,1)}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;font-weight:400;overflow-x:hidden}
+    ::selection{background:var(--accent);color:#fff}
+    img{display:block;max-width:100%}a{text-decoration:none;color:inherit}ul{list-style:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+    .section-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+    .section-title{font-family:var(--font-display);font-size:clamp(32px,5vw,48px);font-weight:500;line-height:1.2;color:var(--dark);margin-bottom:20px}
+    .section-title em{font-style:italic;font-weight:400;color:var(--text-light)}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:50px;font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;border:none;cursor:pointer;transition:var(--transition)}
+    .btn-primary{background:var(--dark);color:#fff}
+    .btn-primary:hover{background:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+    .btn-outline{background:transparent;color:var(--dark);border:1.5px solid var(--border)}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+    .fade-up{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+    .fade-left{opacity:0;transform:translateX(-40px);transition:opacity .8s ease,transform .8s ease}
+    .fade-left.visible{opacity:1;transform:translateX(0)}
+    .fade-right{opacity:0;transform:translateX(40px);transition:opacity .8s ease,transform .8s ease}
+    .fade-right.visible{opacity:1;transform:translateX(0)}
+    .scale-in{opacity:0;transform:scale(.92);transition:opacity .7s ease,transform .7s ease}
+    .scale-in.visible{opacity:1;transform:scale(1)}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @keyframes pulse-ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.4);opacity:0}}
+    @keyframes blink{50%{border-color:transparent}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    @keyframes profileGlow{0%,100%{box-shadow:0 0 30px rgba(196,112,75,0.15)}50%{box-shadow:0 0 60px rgba(196,112,75,0.3)}}
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 24px;transition:var(--transition)}
+    .navbar.scrolled{background:rgba(250,250,248,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .navbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px}
+    .logo{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--dark);letter-spacing:-.5px}
+    .logo span{color:var(--accent)}
+    .nav-links{display:flex;align-items:center;gap:36px}
+    .nav-links a{font-size:13px;font-weight:500;color:var(--text-light);letter-spacing:.5px;position:relative;transition:var(--transition)}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);border-radius:2px;transition:var(--transition)}
+    .nav-links a:hover,.nav-links a.active{color:var(--dark)}
+    .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+    .nav-cta{display:none}
+    .hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px;transition:var(--transition)}
+    .hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+    .mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;opacity:0;pointer-events:none;transition:opacity .4s ease}
+    .mobile-menu.open{opacity:1;pointer-events:all}
+    .mobile-menu a{font-family:var(--font-display);font-size:36px;font-weight:500;color:var(--dark);transition:var(--transition)}
+    .mobile-menu a:hover{color:var(--accent)}
+    @media(min-width:768px){.hamburger{display:none}.nav-cta{display:inline-flex}}
+    .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:72px}
+    .hero-bg{position:absolute;inset:0;z-index:0}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.3) saturate(.5)}
+    .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(17,17,17,.75) 0%,rgba(196,112,75,.15) 100%)}
+    .hero-content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px;width:100%;display:grid;grid-template-columns:1fr;gap:50px;align-items:center}
+    @media(min-width:900px){.hero-content{grid-template-columns:1fr 420px}}
+    .hero-greeting{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:rgba(255,255,255,.7);margin-bottom:24px;letter-spacing:1px}
+    .hero-greeting .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);position:relative}
+    .hero-greeting .dot::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--accent);animation:pulse-ring 2s ease infinite}
+    .hero-name{font-family:var(--font-display);font-size:clamp(44px,8vw,80px);font-weight:700;color:#fff;line-height:1.05;letter-spacing:-2px;margin-bottom:8px}
+    .hero-name .highlight{color:var(--accent-light)}
+    .hero-role{display:flex;align-items:center;gap:16px;margin-bottom:28px;min-height:36px}
+    .hero-role-text{font-size:clamp(16px,2.5vw,22px);color:rgba(255,255,255,.85);font-weight:300;font-family:var(--font-display);font-style:italic}
+    .typing-cursor{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:2px;animation:blink 1s step-end infinite}
+    .hero-desc{font-size:16px;color:rgba(255,255,255,.5);max-width:500px;line-height:1.8;margin-bottom:40px;font-weight:300}
+    .hero-buttons{display:flex;gap:16px;flex-wrap:wrap}
+    .hero-buttons .btn-primary{background:var(--accent)}
+    .hero-buttons .btn-primary:hover{background:var(--accent-light)}
+    .hero-buttons .btn-outline{border-color:rgba(255,255,255,.25);color:#fff}
+    .hero-buttons .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+    .hero-profile{display:flex;justify-content:center}
+    .profile-frame{position:relative;width:300px;height:380px}
+    @media(min-width:900px){.profile-frame{width:360px;height:450px}}
+    .profile-img-wrap{width:100%;height:100%;border-radius:20px;overflow:hidden;position:relative;z-index:2;border:3px solid rgba(255,255,255,.15);animation:profileGlow 4s ease-in-out infinite}
+    .profile-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:top}
+    .profile-deco{position:absolute;width:100%;height:100%;border:2px solid var(--accent);border-radius:20px;top:16px;left:16px;z-index:1;opacity:.4}
+    .profile-badge{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);z-index:3;background:var(--card);border-radius:50px;padding:10px 24px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;white-space:nowrap}
+    .profile-badge i{color:var(--accent);font-size:14px}
+    .profile-badge span{font-size:12px;font-weight:600;color:var(--dark);letter-spacing:.5px}
+    .hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .hero-scroll span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.35)}
+    .scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,rgba(255,255,255,.35),transparent);animation:float 2s ease-in-out infinite}
+    .marquee-section{padding:28px 0;background:var(--dark);overflow:hidden}
+    .marquee-track{display:flex;gap:60px;animation:marquee 25s linear infinite;width:max-content}
+    .marquee-item{font-family:var(--font-display);font-size:18px;color:rgba(255,255,255,.3);white-space:nowrap;display:flex;align-items:center;gap:60px;font-weight:400}
+    .marquee-item .sep{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+    .about{padding:120px 0}
+    .about-grid{display:grid;grid-template-columns:1fr;gap:60px;align-items:center}
+    @media(min-width:900px){.about-grid{grid-template-columns:1fr 1.2fr;gap:80px}}
+    .about-image-wrap{position:relative}
+    .about-image{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);position:relative}
+    .about-image img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;transition:transform .8s ease}
+    .about-image:hover img{transform:scale(1.05)}
+    .about-image-badge{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(17,17,17,.85);backdrop-filter:blur(12px);border-radius:var(--radius);padding:20px;display:flex;justify-content:space-around}
+    .badge-item{text-align:center}
+    .badge-num{font-family:var(--font-display);font-size:28px;font-weight:700;color:#fff}
+    .badge-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.5);margin-top:2px}
+    .about-accent-box{position:absolute;top:-16px;right:-16px;width:120px;height:120px;border:2px solid var(--accent);border-radius:var(--radius);z-index:-1}
+    .about-text p{color:var(--text-light);font-size:15px;margin-bottom:16px;font-weight:300;line-height:1.9}
+    .about-tags{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px}
+    .about-tag{padding:8px 18px;border-radius:50px;font-size:12px;font-weight:500;letter-spacing:.5px;background:var(--bg-alt);color:var(--text);border:1px solid var(--border);transition:var(--transition)}
+    .about-tag:hover{border-color:var(--accent);color:var(--accent)}
+    .skills{padding:120px 0;background:var(--bg-alt)}
+    .skills-header{text-align:center;margin-bottom:60px}
+    .skills-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:50px;flex-wrap:wrap}
+    .skills-tab{padding:10px 24px;border-radius:50px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;background:var(--card);color:var(--text-light);border:1px solid var(--border);cursor:pointer;transition:var(--transition);font-family:var(--font-body)}
+    .skills-tab:hover{border-color:var(--accent);color:var(--accent)}
+    .skills-tab.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+    .skills-panel{display:none}
+    .skills-panel.active{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+    .skill-card{background:var(--card);border-radius:var(--radius);padding:28px;border:1px solid var(--border);transition:var(--transition);position:relative;overflow:hidden}
+    .skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+    .skill-card:hover::before{transform:scaleX(1)}
+    .skill-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px)}
+    .skill-icon{font-size:28px;margin-bottom:16px}
+    .skill-name{font-family:var(--font-display);font-size:18px;font-weight:600;margin-bottom:6px}
+    .skill-desc{font-size:13px;color:var(--text-muted);font-weight:300;margin-bottom:16px;line-height:1.6}
+    .skill-bar{width:100%;height:4px;background:var(--bg-alt);border-radius:4px;overflow:hidden}
+    .skill-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:4px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+    .skill-bar-fill.animated{width:var(--w)}
+    .projects{padding:120px 0}
+    .projects-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px;flex-wrap:wrap;gap:20px}
+    .projects-grid{display:grid;grid-template-columns:1fr;gap:28px}
+    @media(min-width:700px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
+    .project-card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);transition:var(--transition);cursor:pointer}
+    .project-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-6px)}
+    .project-card.featured{grid-column:1/-1}
+    @media(min-width:700px){.project-card.featured{display:grid;grid-template-columns:1.2fr 1fr}}
+    .project-thumb{position:relative;overflow:hidden}
+    .project-thumb img{width:100%;height:100%;min-height:240px;object-fit:cover;transition:transform .7s ease}
+    .project-card:hover .project-thumb img{transform:scale(1.08)}
+    .project-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,.6),transparent 60%);opacity:0;transition:var(--transition);display:flex;align-items:flex-end;padding:24px}
+    .project-card:hover .project-overlay{opacity:1}
+    .project-overlay-links{display:flex;gap:12px}
+    .project-overlay-links a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;transition:var(--transition)}
+    .project-overlay-links a:hover{background:var(--accent)}
+    .project-info{padding:28px;display:flex;flex-direction:column;justify-content:center}
+    .project-category{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+    .project-title{font-family:var(--font-display);font-size:22px;font-weight:600;margin-bottom:12px;line-height:1.3}
+    .project-desc{font-size:14px;color:var(--text-light);font-weight:300;line-height:1.7;margin-bottom:20px}
+    .project-techs{display:flex;flex-wrap:wrap;gap:8px}
+    .project-tech{padding:5px 14px;border-radius:50px;font-size:11px;font-weight:500;background:var(--bg-alt);color:var(--text-light);letter-spacing:.3px}
+    .experience{padding:120px 0;background:var(--dark);color:#fff}
+    .experience .section-label{color:var(--accent-light)}
+    .experience .section-title{color:#fff}
+    .experience .section-title em{color:rgba(255,255,255,.4)}
+    .exp-grid{display:grid;grid-template-columns:1fr;gap:60px}
+    @media(min-width:900px){.exp-grid{grid-template-columns:1fr 1.6fr}}
+    .exp-sidebar p{color:rgba(255,255,255,.4);font-weight:300;line-height:1.8;margin-bottom:40px}
+    .edu-item{margin-bottom:28px}
+    .edu-item h4{font-family:var(--font-display);font-size:17px;font-weight:500;color:#fff;margin-bottom:4px}
+    .edu-item span{font-size:13px;color:rgba(255,255,255,.35);font-weight:300}
+    .timeline{position:relative;padding-left:32px}
+    .timeline::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:rgba(255,255,255,.1)}
+    .timeline-item{position:relative;margin-bottom:40px}
+    .timeline-item:last-child{margin-bottom:0}
+    .timeline-dot{position:absolute;left:-32px;top:6px;width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.2);background:var(--dark);transition:var(--transition)}
+    .timeline-item:first-child .timeline-dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px rgba(196,112,75,.2)}
+    .timeline-date{font-size:12px;color:var(--accent-light);font-weight:500;letter-spacing:1px;margin-bottom:8px}
+    .timeline-role{font-family:var(--font-display);font-size:20px;font-weight:600;margin-bottom:4px}
+    .timeline-company{font-size:14px;color:rgba(255,255,255,.35);margin-bottom:12px;font-weight:300}
+    .timeline-desc{font-size:14px;color:rgba(255,255,255,.5);font-weight:300;line-height:1.8}
+    .testimonials{padding:120px 0;background:var(--bg-alt)}
+    .testimonials-header{text-align:center;margin-bottom:60px}
+    .testimonials-grid{display:grid;grid-template-columns:1fr;gap:24px}
+    @media(min-width:700px){.testimonials-grid{grid-template-columns:repeat(3,1fr)}}
+    .testi-card{background:var(--card);border-radius:var(--radius);padding:32px;border:1px solid var(--border);transition:var(--transition)}
+    .testi-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px)}
+    .testi-quote{font-size:48px;font-family:var(--font-display);color:var(--accent);opacity:.3;line-height:1;margin-bottom:12px}
+    .testi-text{font-size:14px;color:var(--text-light);font-weight:300;line-height:1.8;margin-bottom:24px;font-style:italic}
+    .testi-stars{display:flex;gap:3px;margin-bottom:16px}
+    .testi-stars i{font-size:12px;color:var(--accent)}
+    .testi-author{display:flex;align-items:center;gap:12px}
+    .testi-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0}
+    .testi-avatar img{width:100%;height:100%;object-fit:cover}
+    .testi-name{font-size:14px;font-weight:600}
+    .testi-role{font-size:12px;color:var(--text-muted);font-weight:300}
+    .contact{padding:120px 0}
+    .contact-grid{display:grid;grid-template-columns:1fr;gap:60px}
+    @media(min-width:900px){.contact-grid{grid-template-columns:1fr 1.3fr}}
+    .contact-info-card{display:flex;align-items:center;gap:16px;padding:20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);margin-bottom:16px;transition:var(--transition)}
+    .contact-info-card:hover{border-color:var(--accent);box-shadow:var(--shadow-sm)}
+    .contact-icon{width:48px;height:48px;border-radius:50%;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:18px;flex-shrink:0}
+    .contact-info-label{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--text-muted);margin-bottom:2px}
+    .contact-info-value{font-size:14px;font-weight:500}
+    .social-links{display:flex;gap:12px;margin-top:28px}
+    .social-link{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-light);font-size:16px;transition:var(--transition)}
+    .social-link:hover{background:var(--dark);color:#fff;border-color:var(--dark);transform:translateY(-3px)}
+    .contact-form{display:flex;flex-direction:column;gap:24px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    @media(max-width:500px){.form-row{grid-template-columns:1fr}}
+    .form-group{display:flex;flex-direction:column}
+    .form-group label{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--text-muted);margin-bottom:8px;font-weight:500}
+    .form-group input,.form-group textarea{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;font-family:var(--font-body);font-size:14px;color:var(--text);transition:var(--transition);outline:none;font-weight:300}
+    .form-group input:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(196,112,75,.1)}
+    .form-group textarea{resize:vertical;min-height:130px}
+    .form-group input::placeholder,.form-group textarea::placeholder{color:var(--text-muted)}
+    .toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+    .toast{background:var(--dark);color:#fff;padding:16px 24px;border-radius:var(--radius);font-size:14px;font-weight:400;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;animation:slideDown .4s ease forwards;max-width:360px}
+    .toast i{color:var(--accent);font-size:16px}
+    .toast.removing{opacity:0;transform:translateY(10px);transition:all .3s ease}
+    .footer{background:var(--dark);color:#fff;padding:60px 0 30px}
+    .footer-grid{display:grid;grid-template-columns:1fr;gap:40px;margin-bottom:40px}
+    @media(min-width:700px){.footer-grid{grid-template-columns:2fr 1fr 1fr 1.5fr}}
+    .footer-brand .logo{color:#fff;margin-bottom:12px;display:inline-block}
+    .footer-brand p{color:rgba(255,255,255,.35);font-size:14px;font-weight:300;line-height:1.7;max-width:280px}
+    .footer-col h4{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.3);margin-bottom:20px;font-weight:600}
+    .footer-col a{display:block;font-size:14px;color:rgba(255,255,255,.5);margin-bottom:12px;transition:var(--transition);font-weight:300}
+    .footer-col a:hover{color:var(--accent-light);transform:translateX(4px)}
+    .footer-newsletter p{color:rgba(255,255,255,.35);font-size:13px;font-weight:300;margin-bottom:16px}
+    .footer-newsletter-form{display:flex;gap:8px}
+    .footer-newsletter-form input{flex:1;padding:10px 16px;border-radius:50px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:13px;outline:none;font-family:var(--font-body);transition:var(--transition)}
+    .footer-newsletter-form input:focus{border-color:var(--accent)}
+    .footer-newsletter-form input::placeholder{color:rgba(255,255,255,.2)}
+    .footer-newsletter-form button{width:40px;height:40px;border-radius:50%;border:none;background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:var(--transition);flex-shrink:0}
+    .footer-newsletter-form button:hover{background:var(--accent-light)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .footer-bottom p{font-size:13px;color:rgba(255,255,255,.25);font-weight:300}
+    .footer-bottom p i{color:var(--accent)}
+    .back-to-top{position:fixed;bottom:28px;right:28px;width:48px;height:48px;border-radius:50%;background:var(--dark);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:var(--shadow-md);opacity:0;pointer-events:none;transform:translateY(20px);transition:var(--transition);z-index:900}
+    .back-to-top.visible{opacity:1;pointer-events:all;transform:translateY(0)}
+    .back-to-top:hover{background:var(--accent);transform:translateY(-3px)}
+  </style>
+</head>
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#hero" class="logo">Ubaruta<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary nav-cta" style="padding:10px 24px;font-size:11px">Hire Me</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#skills" class="mobile-link">Skills</a>
+    <a href="#projects" class="mobile-link">Projects</a>
+    <a href="#experience" class="mobile-link">Experience</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+  <section class="hero" id="hero">
+    <div class="hero-bg"><img src="flag.png" alt="Background" /></div>
+    <div class="hero-content">
+      <div class="hero-text-area">
+        <div class="hero-greeting fade-up"><span class="dot"></span><span>Available for freelance</span></div>
+        <h1 class="hero-name fade-up" style="transition-delay:.1s">Ubaruta<br><span class="highlight">Agnes</span></h1>
+        <div class="hero-role fade-up" style="transition-delay:.2s"><span class="hero-role-text"><span id="typingText"></span><span class="typing-cursor"></span></span></div>
+        <p class="hero-desc fade-up" style="transition-delay:.3s">Full-stack developer from Kigali, Rwanda. I build performant, elegant web applications that turn complex ideas into seamless experiences.</p>
+        <div class="hero-buttons fade-up" style="transition-delay:.4s">
+          <a href="#projects" class="btn btn-primary">View My Work <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#contact" class="btn btn-outline">Let's Talk <i class="fa-solid fa-paper-plane"></i></a>
+        </div>
+      </div>
+      <div class="hero-profile scale-in" style="transition-delay:.3s">
+        <div class="profile-frame">
+          <div class="profile-deco"></div>
+          <div class="profile-img-wrap">
+            <img src="image.png" alt="Ubaruta Agnes - Profile Photo" />
+          </div>
+          <div class="profile-badge"><i class="fa-solid fa-circle-check"></i><span>Ready to work</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+  </section>
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span class="marquee-item">JavaScript <span class="sep"></span></span>
+      <span class="marquee-item">React <span class="sep"></span></span>
+      <span class="marquee-item">Node.js <span class="sep"></span></span>
+      <span class="marquee-item">TypeScript <span class="sep"></span></span>
+      <span class="marquee-item">Python <span class="sep"></span></span>
+      <span class="marquee-item">PostgreSQL <span class="sep"></span></span>
+      <span class="marquee-item">Tailwind CSS <span class="sep"></span></span>
+      <span class="marquee-item">Vue.js <span class="sep"></span></span>
+      <span class="marquee-item">Docker <span class="sep"></span></span>
+      <span class="marquee-item">GraphQL <span class="sep"></span></span>
+      <span class="marquee-item">Firebase <span class="sep"></span></span>
+      <span class="marquee-item">AWS <span class="sep"></span></span>
+      <span class="marquee-item">JavaScript <span class="sep"></span></span>
+      <span class="marquee-item">React <span class="sep"></span></span>
+      <span class="marquee-item">Node.js <span class="sep"></span></span>
+      <span class="marquee-item">TypeScript <span class="sep"></span></span>
+      <span class="marquee-item">Python <span class="sep"></span></span>
+      <span class="marquee-item">PostgreSQL <span class="sep"></span></span>
+      <span class="marquee-item">Tailwind CSS <span class="sep"></span></span>
+      <span class="marquee-item">Vue.js <span class="sep"></span></span>
+      <span class="marquee-item">Docker <span class="sep"></span></span>
+      <span class="marquee-item">GraphQL <span class="sep"></span></span>
+      <span class="marquee-item">Firebase <span class="sep"></span></span>
+      <span class="marquee-item">AWS <span class="sep"></span></span>
+    </div>
+  </div>
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap fade-left">
+          <div class="about-accent-box"></div>
+          <div class="about-image">
+            <img src="image2.png" alt="Ubaruta Agnes" />
+            <div class="about-image-badge">
+              <div class="badge-item"><div class="badge-num" data-count="4">0</div><div class="badge-label">Years Exp</div></div>
+              <div class="badge-item"><div class="badge-num" data-count="50">0</div><div class="badge-label">Projects</div></div>
+              <div class="badge-item"><div class="badge-num" data-count="30">0</div><div class="badge-label">Clients</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="fade-right">
+          <p class="section-label">About Me</p>
+          <h2 class="section-title">Passionate about building <em>meaningful</em> software</h2>
+          <div class="about-text">
+            <p>I'm Ubaruta Agnes, a full-stack developer based in Kigali, Rwanda. I specialize in building robust, scalable web applications that solve real-world problems.</p>
+            <p>With a strong foundation in both frontend and backend technologies, I bridge the gap between beautiful interfaces and powerful server-side logic. My approach combines technical excellence with a deep understanding of user needs.</p>
+            <p>When I'm not coding, you'll find me mentoring aspiring developers, contributing to open-source projects, or exploring the latest in AI and machine learning.</p>
+          </div>
+          <div class="about-tags">
+            <span class="about-tag">Problem Solver</span>
+            <span class="about-tag">Open Source</span>
+            <span class="about-tag">Mentor</span>
+            <span class="about-tag">AI Enthusiast</span>
+            <span class="about-tag">Team Leader</span>
+          </div>
+          <a href="#contact" class="btn btn-primary">Let's Work Together <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="skills" id="skills">
+    <div class="container">
+      <div class="skills-header fade-up">
+        <p class="section-label">My Expertise</p>
+        <h2 class="section-title">Skills & <em>Technologies</em></h2>
+      </div>
+      <div class="skills-tabs fade-up" style="transition-delay:.1s">
+        <button class="skills-tab active" data-tab="frontend">Frontend</button>
+        <button class="skills-tab" data-tab="backend">Backend</button>
+        <button class="skills-tab" data-tab="tools">Tools & DevOps</button>
+      </div>
+      <div class="skills-panel active" id="panel-frontend">
+        <div class="skill-card fade-up"><div class="skill-icon">🟨</div><div class="skill-name">JavaScript</div><div class="skill-desc">ES6+, async/await, closures, DOM, functional programming</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:93%"></div></div></div>
+        <div class="skill-card fade-up" style="transition-delay:.05s"><div class="skill-icon">⚛️</div><div class="skill-name">React</div><div class="skill-desc">Hooks, Context, Redux, Next.js, Server Components</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:90%"></div></div></div>
+        <div class="skill-card fade-up" style="transition-delay:.1s"><div class="skill-icon">💚</div><div class="skill-name">Vue.js</div><div class="skill-desc">Composition API, Vuex, Pinia, Nuxt.js</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:85%"></div></div></div>
+        <div class="skill-card fade-up" style="transition-delay:.15s"><div class="skill-icon">🔷</div><div class="skill-name">TypeScript</div><div class="skill-desc">Type safety, generics, utility types, decorators</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:87%"></div></div></div>
+        <div class="skill-card fade-up" style="transition-delay:.2s"><div class="skill-icon">🎨</div><div class="skill-name">Tailwind CSS</div><div class="skill-desc">Utility-first design, custom config, responsive systems</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:95%"></div></div></div>
+        <div class="skill-card fade-up" style="transition-delay:.25s"><div class="skill-icon">📄</div><div class="skill-name">HTML & CSS</div><div class="skill-desc">Semantic markup, Grid, animations, accessibility</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:96%"></div></div></div>
+      </div>
+      <div class="skills-panel" id="panel-backend">
+        <div class="skill-card"><div class="skill-icon">🟢</div><div class="skill-name">Node.js</div><div class="skill-desc">Express, Fastify, REST APIs, microservices, streams</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:91%"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🐍</div><div class="skill-name">Python</div><div class="skill-desc">Django, Flask, FastAPI, data processing, scripting</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:82%"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🐘</div><div class="skill-name">PostgreSQL</div><div class="skill-desc">Complex queries, indexing, migrations, optimization</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:86%"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🍃</div><div class="skill-name">MongoDB</div><div class="skill-desc">Aggregation pipelines, Mongoose, schema design</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:83%"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">◈</div><div class="skill-name">GraphQL</div><div class="skill-desc">Apollo Server, resolvers, subscriptions</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:78%"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🔥</div><div class="skill-name">Firebase</div><div class="skill-desc">Auth, Firestore, Cloud Functions, real-time sync</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:88%"></div></div></div>
+      </div>
+      <div class="skills-panel" id="panel-tools">
+        <div class="skill-card"><div class="skill-icon">📦</div><div class="skill-name">Git & GitHub</div><div class="skill-desc">Branching strategies, code reviews, CI/CD pipelines</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:94%"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🐳</div><div class="skill-name">Docker</div><div class="skill-desc">Containerization, Compose, multi-stage builds</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:80%"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🎨</div><div class="skill-name">Figma</div><div class="skill-desc">UI/UX design, prototyping, design systems</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:75%"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">☁️</div><div class="skill-name">AWS</div><div class="skill-desc">S3, Lambda, EC2, CloudFront, Route 53</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:76%"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🧪</div><div class="skill-name">Testing</div><div class="skill-desc">Jest, Cypress, React Testing Library</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:81%"></div></div></div>
+        <div class="skill-card"><div class="skill-icon">🐧</div><div class="skill-name">Linux</div><div class="skill-desc">Command line, bash scripting, server admin</div><div class="skill-bar"><div class="skill-bar-fill" style="--w:79%"></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="projects-header fade-up">
+        <div><p class="section-label">Selected Work</p><h2 class="section-title">Featured <em>Projects</em></h2></div>
+        <a href="#" class="btn btn-outline">View All <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card featured scale-in">
+          <div class="project-thumb">
+            <img src="https://picsum.photos/seed/ua-ecom-proj/900/500.jpg" alt="E-Commerce Platform" />
+            <div class="project-overlay"><div class="project-overlay-links"><a href="#" aria-label="Live demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></div></div>
+          </div>
+          <div class="project-info">
+            <p class="project-category">Full Stack · Featured</p>
+            <h3 class="project-title">E-Commerce Platform</h3>
+            <p class="project-desc">A modern e-commerce solution with real-time inventory management, Stripe payment integration, admin dashboard, and order tracking. Built to handle 10K+ daily transactions.</p>
+            <div class="project-techs"><span class="project-tech">React</span><span class="project-tech">Node.js</span><span class="project-tech">PostgreSQL</span><span class="project-tech">Stripe</span><span class="project-tech">Redis</span></div>
+          </div>
+        </div>
+        <div class="project-card scale-in" style="transition-delay:.1s">
+          <div class="project-thumb">
+            <img src="https://picsum.photos/seed/ua-health-proj/600/400.jpg" alt="Health Tracker" />
+            <div class="project-overlay"><div class="project-overlay-links"><a href="#" aria-label="Live demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></div></div>
+          </div>
+          <div class="project-info">
+            <p class="project-category">Mobile App</p>
+            <h3 class="project-title">Health Tracker</h3>
+            <p class="project-desc">Cross-platform health tracking with AI-powered insights and workout recommendations.</p>
+            <div class="project-techs"><span class="project-tech">React Native</span><span class="project-tech">Firebase</span><span class="project-tech">AI/ML</span></div>
+          </div>
+        </div>
+        <div class="project-card scale-in" style="transition-delay:.15s">
+          <div class="project-thumb">
+            <img src="https://picsum.photos/seed/ua-dash-proj/600/400.jpg" alt="Analytics Dashboard" />
+            <div class="project-overlay"><div class="project-overlay-links"><a href="#" aria-label="Live demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></div></div>
+          </div>
+          <div class="project-info">
+            <p class="project-category">Frontend</p>
+            <h3 class="project-title">Analytics Dashboard</h3>
+            <p class="project-desc">Real-time data visualization with interactive charts and export capabilities.</p>
+            <div class="project-techs"><span class="project-tech">Vue.js</span><span class="project-tech">D3.js</span><span class="project-tech">WebSocket</span></div>
+          </div>
+        </div>
+        <div class="project-card scale-in" style="transition-delay:.2s">
+          <div class="project-thumb">
+            <img src="https://picsum.photos/seed/ua-edu-proj/600/400.jpg" alt="EdTech Platform" />
+            <div class="project-overlay"><div class="project-overlay-links"><a href="#" aria-label="Live demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></div></div>
+          </div>
+          <div class="project-info">
+            <p class="project-category">Full Stack</p>
+            <h3 class="project-title">EdTech Platform</h3>
+            <p class="project-desc">Online learning with video streaming, quizzes, progress tracking, and certificates.</p>
+            <div class="project-techs"><span class="project-tech">Next.js</span><span class="project-tech">Python</span><span class="project-tech">PostgreSQL</span></div>
+          </div>
+        </div>
+        <div class="project-card scale-in" style="transition-delay:.25s">
+          <div class="project-thumb">
+            <img src="https://picsum.photos/seed/ua-social-proj/600/400.jpg" alt="Social Community" />
+            <div class="project-overlay"><div class="project-overlay-links"><a href="#" aria-label="Live demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></div></div>
+          </div>
+          <div class="project-info">
+            <p class="project-category">Backend</p>
+            <h3 class="project-title">Social Community</h3>
+            <p class="project-desc">Community platform with real-time messaging, file sharing, and notifications.</p>
+            <div class="project-techs"><span class="project-tech">Node.js</span><span class="project-tech">Socket.io</span><span class="project-tech">MongoDB</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="experience" id="experience">
+    <div class="container">
+      <div class="exp-grid">
+        <div class="fade-left">
+          <p class="section-label">Journey</p>
+          <h2 class="section-title">Work <em>Experience</em></h2>
+          <p>From junior intern to leading engineering teams — a timeline of professional growth and impactful contributions.</p>
+          <div style="margin-top:40px">
+            <p class="section-label">Education</p>
+            <div class="edu-item"><h4>BSc Computer Science</h4><span>University of Rwanda — 2018 – 2022</span></div>
+            <div class="edu-item"><h4>AWS Cloud Practitioner</h4><span>Amazon Web Services — 2023</span></div>
+            <div class="edu-item"><h4>Meta Front-End Developer</h4><span>Coursera Professional Certificate — 2022</span></div>
+          </div>
+        </div>
+        <div class="fade-right">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2023 — Present</div>
+              <h3 class="timeline-role">Senior Full-Stack Developer</h3>
+              <p class="timeline-company">TechVista Solutions, Kigali</p>
+              <p class="timeline-desc">Lead a team of 6 developers building enterprise SaaS products. Architected microservices backend serving 100K+ users. Reduced page load times by 60% through performance optimization.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2021 — 2023</div>
+              <h3 class="timeline-role">Full-Stack Developer</h3>
+              <p class="timeline-company">Digital Rwanda Ltd, Kigali</p>
+              <p class="timeline-desc">Developed and maintained 15+ client web applications. Implemented CI/CD pipelines reducing deployment time by 80%. Mentored 4 junior developers.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2020 — 2021</div>
+              <h3 class="timeline-role">Frontend Developer</h3>
+              <p class="timeline-company">StartupHub Africa, Remote</p>
+              <p class="timeline-desc">Built responsive UI components for 3 startup products. Introduced automated testing increasing code coverage to 85%.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2019 — 2020</div>
+              <h3 class="timeline-role">Junior Developer Intern</h3>
+              <p class="timeline-company">HeHe Ltd, Kigali</p>
+              <p class="timeline-desc">Started my professional journey building mobile-first web applications. Contributed to an SMS-based agricultural information system.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="testimonials-header fade-up">
+        <p class="section-label">Testimonials</p>
+        <h2 class="section-title">What people <em>say</em></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card fade-up">
+          <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Agnes delivered our platform ahead of schedule with exceptional quality. Her attention to detail and problem-solving skills are remarkable.</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=88&h=88&fit=crop&crop=face" alt="Jean-Pierre" /></div>
+            <div><div class="testi-name">Jean-Pierre Mugisha</div><div class="testi-role">CEO, TechVista Solutions</div></div>
+          </div>
+        </div>
+        <div class="testi-card fade-up" style="transition-delay:.1s">
+          <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Working with Agnes was a game-changer. She transformed our clunky legacy system into a modern, intuitive application. User engagement increased by 200%.</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=88&h=88&fit=crop&crop=face" alt="Sarah" /></div>
+            <div><div class="testi-name">Sarah Kimani</div><div class="testi-role">Product Manager, Digital Rwanda</div></div>
+          </div>
+        </div>
+        <div class="testi-card fade-up" style="transition-delay:.2s">
+          <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Agnes is not just a developer — she's a thinker. She challenged our assumptions and proposed better solutions. Her mentorship shaped our engineering culture.</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=88&h=88&fit=crop&crop=face" alt="David" /></div>
+            <div><div class="testi-name">David Niyonzima</div><div class="testi-role">CTO, StartupHub Africa</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="fade-left">
+          <p class="section-label">Get in Touch</p>
+          <h2 class="section-title">Let's build something <em>beautiful</em></h2>
+          <p style="color:var(--text-light);font-weight:300;line-height:1.8;margin:20px 0 32px">I'm always open to discussing new projects, creative ideas, or opportunities. Let's connect and create something extraordinary.</p>
+          <div class="contact-info-card">
+            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div><div class="contact-info-label">Email</div><div class="contact-info-value">ubarutaagnes4@gmail.com</div></div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <div><div class="contact-info-label">Phone</div><div class="contact-info-value">+250 793 535 242</div></div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div><div class="contact-info-label">Location</div><div class="contact-info-value">Kigali, Rwanda</div></div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Dribbble"><i class="fa-brands fa-dribbble"></i></a>
+          </div>
+        </div>
+        <div class="fade-right">
+          <form id="contactForm" class="contact-form">
+            <div class="form-row">
+              <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" placeholder="John Doe" required /></div>
+              <div class="form-group"><label for="email">Your Email</label><input type="email" id="email" placeholder="john@example.com" required /></div>
+            </div>
+            <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject" placeholder="Project Collaboration" required /></div>
+            <div class="form-group"><label for="message">Message</label><textarea id="message" placeholder="Tell me about your project..." required></textarea></div>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="logo">Ubaruta<span>.</span></a>
+          <p>Full-stack developer crafting elegant digital experiences from Kigali, Rwanda.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#">Web Development</a><a href="#">Mobile Apps</a><a href="#">API Design</a><a href="#">Consulting</a><a href="#">Mentoring</a>
+        </div>
+        <div class="footer-col footer-newsletter">
+          <h4>Stay Updated</h4>
+          <p>Get notified about new projects and articles.</p>
+          <form class="footer-newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="your@email.com" required />
+            <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Ubaruta Agnes. All rights reserved.</p>
+        <p>Designed & Built with <i class="fa-solid fa-heart"></i> in Kigali</p>
+      </div>
+    </div>
+  </footer>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <script>
+    var roles=['Full-Stack Developer','React Specialist','Node.js Engineer','UI/UX Enthusiast','Open Source Contributor'];
+    var roleIndex=0,charIndex=0,isDeleting=false;
+    var typingEl=document.getElementById('typingText');
+    function typeEffect(){
+      var current=roles[roleIndex];
+      if(isDeleting){typingEl.textContent=current.substring(0,charIndex--);if(charIndex<0){isDeleting=false;roleIndex=(roleIndex+1)%roles.length;setTimeout(typeEffect,400);return}setTimeout(typeEffect,40)}
+      else{typingEl.textContent=current.substring(0,charIndex++);if(charIndex>current.length){isDeleting=true;setTimeout(typeEffect,2000);return}setTimeout(typeEffect,80)}
+    }
+    setTimeout(typeEffect,800);
+    var navbar=document.getElementById('navbar');
+    window.addEventListener('scroll',function(){navbar.classList.toggle('scrolled',window.scrollY>60)});
+    var hamburger=document.getElementById('hamburger');
+    var mobileMenu=document.getElementById('mobileMenu');
+    hamburger.addEventListener('click',function(){hamburger.classList.toggle('open');mobileMenu.classList.toggle('open');document.body.style.overflow=mobileMenu.classList.contains('open')?'hidden':''});
+    document.querySelectorAll('.mobile-link').forEach(function(link){link.addEventListener('click',function(){hamburger.classList.remove('open');mobileMenu.classList.remove('open');document.body.style.overflow=''})});
+    var sections=document.querySelectorAll('section[id]');
+    var navLinks=document.querySelectorAll('.nav-links a:not(.btn)');
+    window.addEventListener('scroll',function(){var current='';sections.forEach(function(s){if(window.scrollY>=s.offsetTop-150)current=s.id});navLinks.forEach(function(link){link.classList.toggle('active',link.getAttribute('href')==='#'+current)})});
+    var revealEls=document.querySelectorAll('.fade-up,.fade-left,.fade-right,.scale-in');
+    var revealObs=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('visible');revealObs.unobserve(entry.target)}})},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+    revealEls.forEach(function(el){revealObs.observe(el)});
+    var skillObs=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.querySelectorAll('.skill-bar-fill').forEach(function(bar,i){setTimeout(function(){bar.classList.add('animated')},i*100)});skillObs.unobserve(entry.target)}})},{threshold:0.15});
+    document.querySelectorAll('.skills-panel').forEach(function(p){skillObs.observe(p)});
+    document.querySelectorAll('.skills-tab').forEach(function(tab){tab.addEventListener('click',function(){document.querySelectorAll('.skills-tab').forEach(function(t){t.classList.remove('active')});tab.classList.add('active');document.querySelectorAll('.skills-panel').forEach(function(p){p.classList.remove('active');p.querySelectorAll('.skill-bar-fill').forEach(function(b){b.classList.remove('animated')})});var target=document.getElementById('panel-'+tab.dataset.tab);target.classList.add('active');setTimeout(function(){target.querySelectorAll('.skill-bar-fill').forEach(function(bar,i){setTimeout(function(){bar.classList.add('animated')},i*100)})},50)})});
+    var counterObs=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.querySelectorAll('.badge-num').forEach(function(num){var target=parseInt(num.dataset.count);var current=0;var step=Math.ceil(target/40);var interval=setInterval(function(){current+=step;if(current>=target){current=target;clearInterval(interval)}num.textContent=current+'+'},40)});counterObs.unobserve(entry.target)}})},{threshold:0.5});
+    var badgeEl=document.querySelector('.about-image-badge');
+    if(badgeEl)counterObs.observe(badgeEl);
+    function showToast(message,icon){icon=icon||'fa-circle-check';var container=document.getElementById('toastContainer');var toast=document.createElement('div');toast.className='toast';toast.innerHTML='<i class="fa-solid '+icon+'"></i><span>'+message+'</span>';container.appendChild(toast);setTimeout(function(){toast.classList.add('removing');setTimeout(function(){toast.remove()},300)},3500)}
+    document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();var name=document.getElementById('name').value.trim();var email=document.getElementById('email').value.trim();var subject=document.getElementById('subject').value.trim();var message=document.getElementById('message').value.trim();if(!name||!email||!subject||!message){showToast('Please fill in all fields.','fa-circle-exclamation');return}var btn=document.getElementById('submitBtn');var original=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-spinner" style="animation:spin 1s linear infinite"></i> Sending...';btn.disabled=true;btn.style.opacity='0.7';setTimeout(function(){showToast('Thank you, '+name+'! Your message has been sent.');e.target.reset();btn.innerHTML=original;btn.disabled=false;btn.style.opacity='1'},1800)});
+    document.getElementById('newsletterForm').addEventListener('submit',function(e){e.preventDefault();showToast('Welcome aboard! You are now subscribed.');this.reset()});
+    var backToTop=document.getElementById('backToTop');
+    window.addEventListener('scroll',function(){backToTop.classList.toggle('visible',window.scrollY>600)});
+    backToTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  </script>
+</body>
+</html>
